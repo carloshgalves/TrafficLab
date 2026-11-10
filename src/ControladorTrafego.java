@@ -21,7 +21,7 @@ public class ControladorTrafego {
 
     /** Infraestrutura: dá mais tempo de observação à Aula 6, sem alterar a Aula 4. */
     public ControladorTrafego(boolean aula6) {
-        fatorTempo = aula6 ? 3 : 1;
+        fatorTempo = aula6 ? 5 : 1;
         fase = FaseCruzamento.NORTE_SUL_VERDE;
         passosNaFase = 0;
         aplicarFase();
