@@ -10,6 +10,7 @@ public final class CenarioVeiculosTest {
     public static void main(String[] args) {
         testarGeracaoDeterministica();
         testarLimitesERemocao();
+        testarFilaAoParar();
         testarReinicio();
         System.out.println("OK: " + verificacoes + " verificações de cenário passaram.");
     }
@@ -95,6 +96,27 @@ public final class CenarioVeiculosTest {
         }
         int x = ConfiguracaoTrafficLab.MAPA_X + p;
         return new int[] {x - 14, centroY + d - 9, x + 14, centroY + d + 9};
+    }
+
+    private static void testarFilaAoParar() {
+        CenarioVeiculos cenario = new CenarioVeiculos();
+        avancar(cenario, 49);
+        Veiculo primeiro = cenario.getVeiculos().get(0);
+        Veiculo segundo = cenario.getVeiculos().get(4);
+        verificar(primeiro.getDirecao() == Direcao.NORTE, "primeiro veículo da fila ao norte");
+        verificar(segundo.getDirecao() == Direcao.NORTE, "segundo veículo da fila ao norte");
+        primeiro.parar();
+        int parado = primeiro.getPosicao();
+        for (int i = 0; i < 75; i++) {
+            cenario.atualizar();
+            verificar(primeiro.getPosicao() == parado, "veículo manualmente parado fica imóvel");
+            verificar(primeiro.getPosicao() - segundo.getPosicao() >= 40,
+                    "seguidor mantém distância do veículo parado");
+        }
+        int antes = segundo.getPosicao();
+        primeiro.retomar();
+        avancar(cenario, 10);
+        verificar(segundo.getPosicao() > antes, "fila retoma quando o veículo da frente anda");
     }
 
     private static void testarReinicio() {
