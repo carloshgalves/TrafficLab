@@ -34,11 +34,26 @@ public final class CenarioVeiculos {
         Iterator<Veiculo> iterador = veiculos.iterator();
         while (iterador.hasNext()) {
             Veiculo veiculo = iterador.next();
-            veiculo.mover();
+            if (!haVeiculoProximoAFrente(veiculo)) {
+                veiculo.mover();
+            }
             if (veiculo.getPosicao() > ConfiguracaoTrafficLab.MAPA_TAMANHO + 20) {
                 iterador.remove();
             }
         }
+    }
+
+    /** Evita que um carro da mesma faixa alcance outro que parou. */
+    private boolean haVeiculoProximoAFrente(Veiculo veiculo) {
+        for (Veiculo outro : veiculos) {
+            if (outro != veiculo && outro.getDirecao() == veiculo.getDirecao()
+                    && outro.getPosicao() > veiculo.getPosicao()
+                    && outro.getPosicao() - veiculo.getPosicao() - veiculo.getVelocidade()
+                    < DISTANCIA_MINIMA_NA_ENTRADA) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void adicionarSeHouverEspaco(Direcao direcao) {
