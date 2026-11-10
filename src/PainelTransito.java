@@ -10,7 +10,6 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
- * Infraestrutura gráfica fornecida aos alunos.
  * Interface pronta: desenha os estados dos quatro objetos Semaforo.
  * Os alunos nao precisam implementar Swing ou o relogio.
  */
