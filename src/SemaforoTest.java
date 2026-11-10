@@ -74,10 +74,14 @@ public final class SemaforoTest {
         }
         verificar(demo.getSul().getEstado() == EstadoSemaforo.AMARELO, "sul muda no passo 12");
         verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERMELHO, "leste aguarda o passo 16");
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 4; i++) {
             demo.atualizar();
         }
         verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERDE, "leste muda no passo 16");
+        verificar(demo.getOeste().getEstado() == EstadoSemaforo.VERMELHO, "oeste ainda vermelho no passo 16");
+        for (int i = 0; i < 4; i++) {
+            demo.atualizar();
+        }
         verificar(demo.getOeste().getEstado() == EstadoSemaforo.VERDE, "oeste muda no passo 20");
         for (int i = 0; i < 4; i++) {
             demo.atualizar();
