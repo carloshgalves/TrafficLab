@@ -29,7 +29,7 @@ Nomes e assinaturas finais serão congelados após um protótipo de ponta a pont
 
 NORTE_SUL_VERDE → NORTE_SUL_AMARELO → TODOS_VERMELHOS_1 → LESTE_OESTE_VERDE → LESTE_OESTE_AMARELO → TODOS_VERMELHOS_2 → repetir.
 
-**Invariante:** não é permitido liberar simultaneamente os eixos conflitantes. O `Semaforo` não decide a fase global. O `ControladorTrafego` não desenha pixels.
+**Invariante:** não é permitido liberar simultaneamente os eixos conflitantes. O `Semaforo` não decide a fase global. O `ControladorTrafego` não desenha pixels e oferece consulta de estado/fluxo por `Direcao`, sem expor referências mutáveis aos sinais internos. O modo de demonstração independente da Aula 3 continua acessível com `Main --aula3`.
 
 ## Modelagem da movimentação
 
@@ -42,7 +42,7 @@ A simulação deve permitir execução contínua, pausa, avanço manual de um pa
 - Aula 1: modelagem em papel; sem programa.
 - Aula 2: diagrama e tabela de transições; sem programa.
 - Aula 3: janela com semáforos lidos de Semaforo e rotina temporária TesteSemaforo (ver [CP3](CP3.md)). Sem coordenação global: eventuais verdes conflitantes são intencionais nesta aula.
-- Aula 4: entrada de ControladorTrafego; sem veículos.
+- Aula 4: entrada de ControladorTrafego; seis fases coordenadas sem veículos (ver [CP4](CP4.md)).
 - Aula 5: Veiculo e movimento básico propositalmente sem obedecer aos sinais.
 - Aula 6: veículo obedece ao controlador e retoma.
 

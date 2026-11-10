@@ -35,7 +35,7 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 
 ## Estado atual
 
-**Fase: implementação técnica da referência privada.** A estrutura Swing inicial (#18) e o motor lógico (#20) foram integrados. A Aula 3/CP3 tem implementação docente em desenvolvimento com quatro semáforos independentes. **A coordenação segura, os veículos, os pacotes de recuperação, o projeto público do aluno e o exportador ainda estão pendentes.** Não confundir a demonstração temporária do CP3 com a versão final segura do cruzamento.
+**Fase: implementação técnica da referência privada.** A infraestrutura Swing e o motor foram integrados; o CP3 possui quatro semáforos independentes, e o CP4 acrescenta um controlador para impedir verdes conflitantes. **Ainda faltam os veículos, a obediência ao sinal, os checkpoints de recuperação, o projeto público do aluno e o exportador.** Esta aplicação ainda não é o simulador final do CP6.
 
 ## Documentação interna
 
@@ -46,5 +46,6 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 - [Decisões registradas](docs/DECISIONS/README.md)
 - [Rastreabilidade com os documentos do Drive](docs/SOURCE_OF_TRUTH.md)
 - [Checkpoint 3 — Semáforo e demonstração](docs/CP3.md)
+- [Checkpoint 4 — Controlador e fases coordenadas](docs/CP4.md)
 
 **Regra de publicação:** nenhum código-resposta ou checkpoint resolvido é publicado diretamente a partir deste histórico. A distribuição pública será gerada a partir de uma lista positiva de arquivos, verificada antes do envio e inicializada em repositório Git limpo.
