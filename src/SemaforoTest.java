@@ -67,13 +67,24 @@ public final class SemaforoTest {
         verificar(demo.getNorte().getEstado() == EstadoSemaforo.VERDE, "sem transicao antes do oitavo passo");
         demo.atualizar();
         verificar(demo.getNorte().getEstado() == EstadoSemaforo.AMARELO, "norte muda no passo 8");
-        verificar(demo.getSul().getEstado() == EstadoSemaforo.AMARELO, "sul muda no passo 8");
+        verificar(demo.getSul().getEstado() == EstadoSemaforo.VERDE, "sul ainda verde no passo 8");
         verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERMELHO, "leste ainda nao mudou");
         for (int i = 0; i < 4; i++) {
             demo.atualizar();
         }
-        verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERDE, "leste muda no passo 12");
-        verificar(demo.getOeste().getEstado() == EstadoSemaforo.VERDE, "oeste muda no passo 12");
+        verificar(demo.getSul().getEstado() == EstadoSemaforo.AMARELO, "sul muda no passo 12");
+        verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERMELHO, "leste aguarda o passo 16");
+        for (int i = 0; i < 8; i++) {
+            demo.atualizar();
+        }
+        verificar(demo.getLeste().getEstado() == EstadoSemaforo.VERDE, "leste muda no passo 16");
+        verificar(demo.getOeste().getEstado() == EstadoSemaforo.VERDE, "oeste muda no passo 20");
+        for (int i = 0; i < 4; i++) {
+            demo.atualizar();
+        }
+        verificar(demo.getNorte().getEstado() == EstadoSemaforo.VERDE
+                && demo.getLeste().getEstado() == EstadoSemaforo.VERDE,
+                "sem controlador pode surgir verde conflitante no passo 24");
         Semaforo norteAnterior = demo.getNorte();
         demo.reiniciar();
         verificar(demo.getNorte() != norteAnterior, "reiniciar recria instancias");
