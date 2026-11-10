@@ -17,7 +17,7 @@ public final class ControladorInterfaceTest {
     }
 
     private static void testar() {
-        PainelTransito painel = new PainelTransito();
+        PainelTransito painel = new PainelTransito(4);
         painel.setSize(painel.getPreferredSize());
         JPanel controles = (JPanel) painel.getComponent(0);
         JButton passo = (JButton) controles.getComponent(2);

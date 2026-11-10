@@ -51,16 +51,16 @@ Na versão privada atual:
 
 ```sh
 sh testar.sh
-sh executar.sh
+java -cp out Main --aula4
 ```
 
-A interface abre no **modo Aula 4** por padrão. Para rever a demonstração sem coordenação da Aula 3:
+A aplicação abre na **Aula 5** por padrão. Para homologar a Aula 4, depois de compilar com `sh testar.sh`, execute `java -cp out Main --aula4`. Para rever a demonstração sem coordenação da Aula 3:
 
 ```sh
 java -cp out Main --aula3
 ```
 
-## Roteiro de homologação (modo padrão)
+## Roteiro de homologação (modo --aula4)
 
 - Passos 0–7: Norte/Sul VERDE e Leste/Oeste VERMELHO.
 - Passos 8–11: Norte/Sul AMARELO.

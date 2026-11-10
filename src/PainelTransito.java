@@ -10,7 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
- * Interface pronta: mostra o controlador (Aula 4) ou a demonstracao da Aula 3.
+ * Infraestrutura gráfica para demonstrar as Aulas 3, 4 e 5.
  * Os alunos nao precisam implementar Swing ou o relogio.
  */
 @SuppressWarnings("serial")
@@ -23,9 +23,10 @@ public final class PainelTransito extends JPanel {
     private static final Color SINAL_AMARELO = new Color(237, 188, 52);
     private static final Color SINAL_VERMELHO = new Color(213, 66, 65);
 
-    private final boolean modoAula3;
+    private final int aula;
     private final TesteSemaforo demonstracao;
     private final ControladorTrafego controlador;
+    private final CenarioVeiculos cenarioVeiculos;
     private final MotorSimulacao motor;
     private final JButton iniciar = new JButton("Iniciar");
     private final JButton pausar = new JButton("Pausar");
@@ -33,14 +34,23 @@ public final class PainelTransito extends JPanel {
     private final JButton reiniciar = new JButton("Reiniciar");
 
     public PainelTransito() {
-        this(false);
+        this(5);
     }
 
-    /** O modo alternativo existe apenas para revisar a aula anterior. */
+    /** Preserva o contrato usado nos testes da Aula 3. */
     public PainelTransito(boolean modoAula3) {
-        this.modoAula3 = modoAula3;
-        demonstracao = modoAula3 ? new TesteSemaforo() : null;
-        controlador = modoAula3 ? null : new ControladorTrafego();
+        this(modoAula3 ? 3 : 4);
+    }
+
+    /** Escolhe a demonstração: 3 (independente), 4 (coordenada), 5 (com veículos). */
+    public PainelTransito(int aula) {
+        if (aula < 3 || aula > 5) {
+            throw new IllegalArgumentException("Aula inválida.");
+        }
+        this.aula = aula;
+        demonstracao = aula == 3 ? new TesteSemaforo() : null;
+        controlador = aula == 3 ? null : new ControladorTrafego();
+        cenarioVeiculos = aula == 5 ? new CenarioVeiculos() : null;
         setBackground(new Color(246, 247, 248));
         setPreferredSize(new Dimension(
                 ConfiguracaoTrafficLab.LARGURA_JANELA,
@@ -65,18 +75,24 @@ public final class PainelTransito extends JPanel {
     }
 
     private void atualizarCenario() {
-        if (modoAula3) {
+        if (aula == 3) {
             demonstracao.atualizar();
         } else {
             controlador.atualizar();
+            if (aula == 5) {
+                cenarioVeiculos.atualizar();
+            }
         }
     }
 
     private void reiniciarCenario() {
-        if (modoAula3) {
+        if (aula == 3) {
             demonstracao.reiniciar();
         } else {
             controlador.reiniciar();
+            if (aula == 5) {
+                cenarioVeiculos.reiniciar();
+            }
         }
     }
 
@@ -100,6 +116,9 @@ public final class PainelTransito extends JPanel {
         try {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             desenharCruzamento(g);
+            if (aula == 5) {
+                desenharVeiculos(g);
+            }
             desenharPainelDeOrientacao(g);
         } finally {
             g.dispose();
@@ -147,8 +166,77 @@ public final class PainelTransito extends JPanel {
         desenharSemaforo(g, estadoDe(Direcao.SUL), centroX + metade + 27, centroY + metade + 27, "S");
     }
 
+    /** Converte direção de entrada e posição em coordenadas da tela. */
+    private void desenharVeiculos(Graphics2D g) {
+        Graphics2D carros = (Graphics2D) g.create();
+        try {
+            int xMapa = ConfiguracaoTrafficLab.MAPA_X;
+            int yMapa = ConfiguracaoTrafficLab.MAPA_Y;
+            int lado = ConfiguracaoTrafficLab.MAPA_TAMANHO;
+            int centroX = xMapa + lado / 2;
+            int centroY = yMapa + lado / 2;
+            int deslocamento = ConfiguracaoTrafficLab.LARGURA_VIA / 4;
+            carros.clipRect(xMapa, yMapa, lado, lado);
+
+            for (Veiculo veiculo : cenarioVeiculos.getVeiculos()) {
+                int posicao = veiculo.getPosicao();
+                int x;
+                int y;
+                int largura;
+                int altura;
+                Direcao direcao = veiculo.getDirecao();
+
+                if (direcao == Direcao.NORTE) {
+                    x = centroX - deslocamento;
+                    y = yMapa + posicao;
+                    largura = 18;
+                    altura = 28;
+                } else if (direcao == Direcao.SUL) {
+                    x = centroX + deslocamento;
+                    y = yMapa + lado - posicao;
+                    largura = 18;
+                    altura = 28;
+                } else if (direcao == Direcao.LESTE) {
+                    x = xMapa + lado - posicao;
+                    y = centroY - deslocamento;
+                    largura = 28;
+                    altura = 18;
+                } else {
+                    x = xMapa + posicao;
+                    y = centroY + deslocamento;
+                    largura = 28;
+                    altura = 18;
+                }
+
+                if (direcao == Direcao.NORTE) {
+                    carros.setColor(new Color(62, 151, 210));
+                } else if (direcao == Direcao.SUL) {
+                    carros.setColor(new Color(220, 144, 64));
+                } else if (direcao == Direcao.LESTE) {
+                    carros.setColor(new Color(145, 104, 201));
+                } else {
+                    carros.setColor(new Color(60, 178, 157));
+                }
+                carros.fillRoundRect(x - largura / 2, y - altura / 2,
+                        largura, altura, 7, 7);
+                carros.setColor(new Color(38, 53, 68));
+                carros.setStroke(new BasicStroke(1));
+                carros.drawRoundRect(x - largura / 2, y - altura / 2,
+                        largura, altura, 7, 7);
+                carros.setColor(new Color(197, 220, 236));
+                if (largura < altura) {
+                    carros.fillRoundRect(x - 6, y - 5, 12, 9, 3, 3);
+                } else {
+                    carros.fillRoundRect(x - 5, y - 6, 9, 12, 3, 3);
+                }
+            }
+        } finally {
+            carros.dispose();
+        }
+    }
+
     private EstadoSemaforo estadoDe(Direcao direcao) {
-        if (!modoAula3) {
+        if (aula != 3) {
             return controlador.getEstado(direcao);
         }
         if (direcao == Direcao.NORTE) {
@@ -198,7 +286,13 @@ public final class PainelTransito extends JPanel {
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 23));
         g.drawString("TrafficLab", esquerda, 75);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-        g.drawString(modoAula3 ? "Aula 3: Semáforo e objetos" : "Aula 4: Controlador de tráfego", esquerda, 112);
+        if (aula == 3) {
+            g.drawString("Aula 3: Semáforo e objetos", esquerda, 112);
+        } else if (aula == 4) {
+            g.drawString("Aula 4: Controlador de tráfego", esquerda, 112);
+        } else {
+            g.drawString("Aula 5: Veículos e objetos", esquerda, 112);
+        }
 
         String estado;
         if (motor.getUltimaFalha() != null) {
@@ -219,14 +313,20 @@ public final class PainelTransito extends JPanel {
         g.drawString("Leste: " + nomeDoEstado(Direcao.LESTE), esquerda, 303);
         g.drawString("Oeste: " + nomeDoEstado(Direcao.OESTE), esquerda, 327);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        if (modoAula3) {
+        if (aula == 3) {
             g.drawString("Semáforos sem coordenação.", esquerda, 477);
             g.drawString("Conflitos são possíveis (Aula 4).", esquerda, 497);
+            g.drawString("Veículos: Aula 5.", esquerda, 551);
         } else {
             g.drawString("Fase: " + controlador.getFase().name(), esquerda, 466);
             g.drawString("Eixos conflitantes não ficam verdes", esquerda, 497);
             g.drawString("ao mesmo tempo.", esquerda, 516);
+            if (aula == 5) {
+                g.drawString("Veículos ativos: " + cenarioVeiculos.getVeiculos().size(), esquerda, 551);
+                g.drawString("Carros ignoram sinais (Aula 6).", esquerda, 574);
+            } else {
+                g.drawString("Veículos: Aula 5.", esquerda, 551);
+            }
         }
-        g.drawString("Veículos: Aula 5.", esquerda, 551);
     }
 }

@@ -43,9 +43,9 @@ A interface obtém as cores pela leitura de `semaforo.getEstado()`; rótulos N/S
 
 ```sh
 sh testar.sh
-sh executar.sh
+java -cp out Main --aula3
 ```
 
 `testar.sh` inclui o smoke test gráfico, regressões do motor, `SemaforoTest` e `SemaforoInterfaceTest`. Os testes de domínio são sem Swing; os visuais produzem imagens em memória e verificam pixel central dos indicadores em função das mudanças reais. Os testes de Swing rodam no thread de eventos.
 
-**Para homologação manual:** abrir a aplicação, confirmar verdes em N/S e vermelhos em L/O, clicar em Passo 8 vezes (N amarelo), chegar ao 12.º passo (S amarelo), ao 16.º passo (L verde), ao 20.º (O verde), e reiniciar (restaura as quatro cores iniciais). O próximo estágio implementará o controlador coordenado.
+**Para homologação manual:** abrir a aplicação no modo `--aula3` (pois o padrão agora é a Aula 5), confirmar verdes em N/S e vermelhos em L/O, clicar em Passo 8 vezes (N amarelo), chegar ao 12.º passo (S amarelo), ao 16.º passo (L verde), ao 20.º (O verde), e reiniciar (restaura as quatro cores iniciais). O próximo estágio implementará o controlador coordenado.

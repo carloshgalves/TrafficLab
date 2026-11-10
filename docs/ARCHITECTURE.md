@@ -13,9 +13,10 @@
 |---|---|---|
 | Main | inicialização | fornecido |
 | PainelTransito | desenho, indicadores e comandos simples | fornecido |
-| MotorSimulacao | relógio lógico, atualizações e controles da simulação; geração de veículos ficará na #19 | fornecido |
+| MotorSimulacao | relógio lógico, atualizações e controles da simulação | fornecido |
+| CenarioVeiculos | geração, lista, espaçamento e remoção simplificados de veículos | fornecido |
 | ConfiguracaoTrafficLab | dimensões, linha de parada e parâmetros fixos | fornecido |
-| Direcao | direções norte, sul, leste, oeste | fornecido |
+| Direcao | lado de entrada no cruzamento: norte, sul, leste ou oeste | fornecido |
 | TesteSemaforo | demonstra estados independentes antes do controlador | fornecido, aula 3 |
 | EstadoSemaforo | enum VERMELHO/AMARELO/VERDE | aluno, aula 3 |
 | Semaforo | estado individual, construtor e métodos | aluno, aula 3 |
@@ -43,7 +44,7 @@ A simulação deve permitir execução contínua, pausa, avanço manual de um pa
 - Aula 2: diagrama e tabela de transições; sem programa.
 - Aula 3: janela com semáforos lidos de Semaforo e rotina temporária TesteSemaforo (ver [CP3](CP3.md)). Sem coordenação global: eventuais verdes conflitantes são intencionais nesta aula.
 - Aula 4: entrada de ControladorTrafego; seis fases coordenadas sem veículos (ver [CP4](CP4.md)).
-- Aula 5: Veiculo e movimento básico propositalmente sem obedecer aos sinais.
+- Aula 5: Veiculo e movimento básico propositalmente sem obedecer aos sinais (ver [CP5](CP5.md)); o cenário fornecido gera e remove os objetos.
 - Aula 6: veículo obedece ao controlador e retoma.
 
 **Ponto crítico a provar tecnicamente:** garantir que todos os estágios compilarão. O projeto distribuído pode conter stubs ou modos de execução restritos por aula, mas nunca deve conter antecipadamente a implementação-alvo. Não entregar `return null` como falha silenciosa se isso impedir a janela de abrir: fornecer feedback claro de exercício pendente.
@@ -57,4 +58,4 @@ A simulação deve permitir execução contínua, pausa, avanço manual de um pa
 
 ## Relógio e controles do simulador
 
-O tempo lógico, os quatro controles da janela, as regras de tratamento de erro e o limite das responsabilidades do motor estão especificados em [Motor de Simulação](MOTOR.md). O motor não conhece as classes do domínio nem implementa respostas. A coleção e geração de veículos serão integradas separadamente na issue #19, após o modelo Veiculo existir.
+O tempo lógico, os quatro controles da janela, as regras de tratamento de erro e o limite das responsabilidades do motor estão especificados em [Motor de Simulação](MOTOR.md). O motor não conhece as classes do domínio nem implementa respostas. A geração e a lista de veículos foram isoladas na infraestrutura `CenarioVeiculos` (issue #19); no CP6 será validada sua interação com filas e parada nos sinais.
