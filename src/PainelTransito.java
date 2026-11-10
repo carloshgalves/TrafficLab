@@ -11,16 +11,20 @@ import javax.swing.JPanel;
 
 /**
  * Infraestrutura gráfica fornecida aos alunos.
- * Esta etapa contém o relógio e os controles, ainda sem regras de trânsito.
+ * Interface pronta: desenha os estados dos quatro objetos Semaforo.
+ * Os alunos nao precisam implementar Swing ou o relogio.
  */
-// Este painel é temporário e não deve ser serializado.
 @SuppressWarnings("serial")
 public final class PainelTransito extends JPanel {
     private static final Color GRAMA = new Color(155, 187, 160);
     private static final Color ASFALTO = new Color(70, 77, 84);
     private static final Color FAIXA = new Color(245, 245, 239);
     private static final Color SINAL_DESLIGADO = new Color(145, 149, 155);
+    private static final Color SINAL_VERDE = new Color(55, 190, 105);
+    private static final Color SINAL_AMARELO = new Color(237, 188, 52);
+    private static final Color SINAL_VERMELHO = new Color(213, 66, 65);
 
+    private final TesteSemaforo demonstracao = new TesteSemaforo();
     private final MotorSimulacao motor;
     private final JButton iniciar = new JButton("Iniciar");
     private final JButton pausar = new JButton("Pausar");
@@ -51,13 +55,13 @@ public final class PainelTransito extends JPanel {
         atualizarBotoes();
     }
 
-    /** A implementação das regras virá nas aulas seguintes. */
+    /** Demonstração temporária da Aula 3: cada semáforo tem estado próprio. */
     private void atualizarCenario() {
-        // Nenhum Semaforo, ControladorTrafego ou Veiculo foi implementado nesta etapa.
+        demonstracao.atualizar();
     }
 
     private void reiniciarCenario() {
-        // Quando houver objetos do domínio, serão recriados aqui pela infraestrutura.
+        demonstracao.reiniciar();
     }
 
     private void atualizarTela() {
@@ -120,18 +124,39 @@ public final class PainelTransito extends JPanel {
         g.drawLine(centroX + metade + 17, centroY - metade + 4,
                 centroX + metade + 17, centroY + metade - 4);
 
-        // Representações neutras; as cores reais virão de objetos Semaforo.
-        desenharSinalDesligado(g, centroX - metade - 27, centroY - metade - 27);
-        desenharSinalDesligado(g, centroX + metade + 27, centroY - metade - 27);
-        desenharSinalDesligado(g, centroX - metade - 27, centroY + metade + 27);
-        desenharSinalDesligado(g, centroX + metade + 27, centroY + metade + 27);
+        // Os quatro indicadores permanecem nas posições já homologadas na PR #18.
+        desenharSemaforo(g, demonstracao.getNorte(), centroX - metade - 27, centroY - metade - 27, "N");
+        desenharSemaforo(g, demonstracao.getLeste(), centroX + metade + 27, centroY - metade - 27, "L");
+        desenharSemaforo(g, demonstracao.getOeste(), centroX - metade - 27, centroY + metade + 27, "O");
+        desenharSemaforo(g, demonstracao.getSul(), centroX + metade + 27, centroY + metade + 27, "S");
     }
 
-    private void desenharSinalDesligado(Graphics2D g, int x, int y) {
+    private void desenharSemaforo(Graphics2D g, Semaforo semaforo, int x, int y, String nome) {
         g.setColor(new Color(33, 40, 46));
         g.fillOval(x - 10, y - 10, 20, 20);
-        g.setColor(SINAL_DESLIGADO);
+        g.setColor(corDoEstado(semaforo.getEstado()));
         g.fillOval(x - 6, y - 6, 12, 12);
+        g.setColor(new Color(33, 40, 46));
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
+        g.drawString(nome, x + 12, y + 4);
+    }
+
+    private Color corDoEstado(EstadoSemaforo estado) {
+        if (estado == EstadoSemaforo.VERMELHO) {
+            return SINAL_VERMELHO;
+        }
+        if (estado == EstadoSemaforo.AMARELO) {
+            return SINAL_AMARELO;
+        }
+        if (estado == EstadoSemaforo.VERDE) {
+            return SINAL_VERDE;
+        }
+        return SINAL_DESLIGADO; // Estado ainda não implementado no exercício.
+    }
+
+    private String nomeDoEstado(Semaforo semaforo) {
+        EstadoSemaforo estado = semaforo.getEstado();
+        return estado == null ? "PENDENTE" : estado.name();
     }
 
     private void desenharPainelDeOrientacao(Graphics2D g) {
@@ -141,7 +166,7 @@ public final class PainelTransito extends JPanel {
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 23));
         g.drawString("TrafficLab", esquerda, 75);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-        g.drawString("Infraestrutura gráfica", esquerda, 112);
+        g.drawString("Aula 3: Semaforo e objetos", esquerda, 112);
 
         String estado;
         if (motor.getUltimaFalha() != null) {
@@ -155,13 +180,15 @@ public final class PainelTransito extends JPanel {
         }
         g.drawString("Estado: " + estado, esquerda, 161);
         g.drawString("Passos: " + motor.getPassosExecutados(), esquerda, 190);
-        g.drawString(String.format(java.util.Locale.ROOT, "Tempo lógico: %.2f s",
+        g.drawString(String.format(java.util.Locale.ROOT, "Tempo logico: %.2f s",
                 motor.getTempoSimuladoMillis() / 1000.0), esquerda, 219);
-        g.drawString("Semáforos: aguardando POO", esquerda, 263);
-        g.drawString("Veículos: não implementados", esquerda, 291);
+        g.drawString("Norte: " + nomeDoEstado(demonstracao.getNorte()), esquerda, 255);
+        g.drawString("Sul: " + nomeDoEstado(demonstracao.getSul()), esquerda, 279);
+        g.drawString("Leste: " + nomeDoEstado(demonstracao.getLeste()), esquerda, 303);
+        g.drawString("Oeste: " + nomeDoEstado(demonstracao.getOeste()), esquerda, 327);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        g.drawString("Controles do relógio", esquerda, 335);
-        g.drawString("A lógica de trânsito virá", esquerda, 475);
-        g.drawString("nas próximas etapas.", esquerda, 493);
+        g.drawString("Semaforos independentes:", esquerda, 477);
+        g.drawString("coordenacao sera na Aula 4.", esquerda, 497);
+        g.drawString("Veiculos: Aula 5.", esquerda, 529);
     }
 }
