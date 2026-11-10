@@ -17,6 +17,8 @@ public final class Main {
             janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             janela.setContentPane(new PainelTransito());
             janela.pack();
+            // A interface desta sequência tem dimensões fixas para o laboratório.
+            janela.setResizable(false);
             janela.setLocationRelativeTo(null);
             janela.setVisible(true);
         });
