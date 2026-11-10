@@ -105,7 +105,7 @@ public final class PainelTransito extends JPanel {
         for (int valor = 12; valor < lado; valor += 28) {
             if (Math.abs(valor - lado / 2) > metade + 20) {
                 g.drawLine(centroX, y + valor, centroX, y + valor + 12);
-                g.drawLine(x + valor, centroY, x + valor, centroY);
+                g.drawLine(x + valor, centroY, x + valor + 12, centroY);
             }
         }
 
