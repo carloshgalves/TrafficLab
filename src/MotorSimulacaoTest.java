@@ -9,7 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-/** Testes repetíveis do motor, sem iniciar a janela nem aguardar tempo real. */
+/** Testes do motor sem abrir a janela: passos determinísticos e um ciclo real do temporizador. */
 public final class MotorSimulacaoTest {
     private static int testes;
 
