@@ -11,10 +11,17 @@ public class ControladorTrafego {
     private final Semaforo sul = new Semaforo(EstadoSemaforo.VERMELHO);
     private final Semaforo leste = new Semaforo(EstadoSemaforo.VERMELHO);
     private final Semaforo oeste = new Semaforo(EstadoSemaforo.VERMELHO);
+    private final int fatorTempo;
     private FaseCruzamento fase;
     private int passosNaFase;
 
     public ControladorTrafego() {
+        this(false);
+    }
+
+    /** Infraestrutura: dá mais tempo de observação à Aula 6, sem alterar a Aula 4. */
+    public ControladorTrafego(boolean aula6) {
+        fatorTempo = aula6 ? 5 : 1;
         fase = FaseCruzamento.NORTE_SUL_VERDE;
         passosNaFase = 0;
         aplicarFase();
@@ -71,13 +78,13 @@ public class ControladorTrafego {
     private int duracaoDaFase() {
         if (fase == FaseCruzamento.NORTE_SUL_VERDE
                 || fase == FaseCruzamento.LESTE_OESTE_VERDE) {
-            return PASSOS_VERDE;
+            return PASSOS_VERDE * fatorTempo;
         }
         if (fase == FaseCruzamento.NORTE_SUL_AMARELO
                 || fase == FaseCruzamento.LESTE_OESTE_AMARELO) {
-            return PASSOS_AMARELO;
+            return PASSOS_AMARELO * fatorTempo;
         }
-        return PASSOS_TODOS_VERMELHOS;
+        return PASSOS_TODOS_VERMELHOS * fatorTempo;
     }
 
     private void avancarFase() {

@@ -6,6 +6,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.RenderingHints;
+import java.util.IdentityHashMap;
+import javax.swing.Timer;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
@@ -28,6 +30,10 @@ public final class PainelTransito extends JPanel {
     private final ControladorTrafego controlador;
     private final CenarioVeiculos cenarioVeiculos;
     private final MotorSimulacao motor;
+    // Apenas a infraestrutura gráfica: anima entre passos sem mudar a lógica do aluno.
+    private final IdentityHashMap<Veiculo, Integer> posicoesAnteriores = new IdentityHashMap<>();
+    private final Timer suavizacao = new Timer(50, evento -> repaint());
+    private long instantePasso;
     private final JButton iniciar = new JButton("Iniciar");
     private final JButton pausar = new JButton("Pausar");
     private final JButton passo = new JButton("Passo");
@@ -49,7 +55,7 @@ public final class PainelTransito extends JPanel {
         }
         this.aula = aula;
         demonstracao = aula == 3 ? new TesteSemaforo() : null;
-        controlador = aula == 3 ? null : new ControladorTrafego();
+        controlador = aula == 3 ? null : new ControladorTrafego(aula == 6);
         cenarioVeiculos = aula >= 5 ? new CenarioVeiculos(aula == 6) : null;
         setBackground(new Color(246, 247, 248));
         setPreferredSize(new Dimension(
@@ -82,7 +88,12 @@ public final class PainelTransito extends JPanel {
             if (aula == 5) {
                 cenarioVeiculos.atualizar();
             } else if (aula == 6) {
+                posicoesAnteriores.clear();
+                for (Veiculo veiculo : cenarioVeiculos.getVeiculos()) {
+                    posicoesAnteriores.put(veiculo, veiculo.getPosicao());
+                }
                 cenarioVeiculos.atualizar(controlador);
+                instantePasso = System.nanoTime();
             }
         }
     }
@@ -95,11 +106,22 @@ public final class PainelTransito extends JPanel {
             if (aula >= 5) {
                 cenarioVeiculos.reiniciar();
             }
+            if (aula == 6) {
+                posicoesAnteriores.clear();
+                instantePasso = 0;
+            }
         }
     }
 
     private void atualizarTela() {
         atualizarBotoes();
+        if (aula == 6 && motor.isExecutando()) {
+            if (!suavizacao.isRunning()) {
+                suavizacao.start();
+            }
+        } else {
+            suavizacao.stop();
+        }
         repaint();
     }
 
@@ -181,7 +203,7 @@ public final class PainelTransito extends JPanel {
             carros.clipRect(xMapa, yMapa, lado, lado);
 
             for (Veiculo veiculo : cenarioVeiculos.getVeiculos()) {
-                int posicao = veiculo.getPosicao();
+                int posicao = posicaoVisual(veiculo);
                 int x;
                 int y;
                 int largura;
@@ -235,6 +257,27 @@ public final class PainelTransito extends JPanel {
         } finally {
             carros.dispose();
         }
+    }
+
+    /** Só suaviza durante Iniciar; o comando Passo mostra a posição exata. */
+    private int posicaoVisual(Veiculo veiculo) {
+        int atual = veiculo.getPosicao();
+        if (aula != 6 || !motor.isExecutando() || instantePasso == 0) {
+            return atual;
+        }
+        Integer anterior = posicoesAnteriores.get(veiculo);
+        if (anterior == null) {
+            return atual; // Veículo recém-criado: surge na entrada, sem teleporte.
+        }
+        double fracao = (System.nanoTime() - instantePasso)
+                / (MotorSimulacao.INTERVALO_MS * 1_000_000.0);
+        return interpolarPosicao(anterior, atual, fracao);
+    }
+
+    /** Cálculo puro e limitado: o desenho nunca ultrapassa a posição do veículo. */
+    static int interpolarPosicao(int anterior, int atual, double fracao) {
+        double progresso = Math.max(0.0, Math.min(1.0, fracao));
+        return anterior + (int) Math.round((atual - anterior) * progresso);
     }
 
     private EstadoSemaforo estadoDe(Direcao direcao) {

@@ -35,7 +35,7 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 
 ## Estado atual
 
-**Fase: implementação técnica da referência privada.** A infraestrutura, o CP3 (semáforos), o CP4 (controlador) e o CP5 (veículos) foram integrados. O CP6 acrescenta parada antes da linha, retomada no verde e saída da interseção, preservando as demonstrações anteriores. **Ainda faltam a homologação do CP6, os checkpoints de recuperação, o projeto público do aluno e o exportador.** A aplicação é um modelo educacional simplificado, não um simulador de engenharia de tráfego.
+**Fase: implementação técnica da referência privada.** A infraestrutura, o CP3 (semáforos), o CP4 (controlador) e o CP5 (veículos) foram integrados. O CP6 acrescenta parada antes da linha, retomada no verde e saída da interseção, preservando as demonstrações anteriores. **A lógica do CP6 foi homologada; a melhoria de velocidade e suavização visual (#25) aguarda nova homologação. Ainda faltam os checkpoints de recuperação, o projeto público do aluno e o exportador.** A aplicação é um modelo educacional simplificado, não um simulador de engenharia de tráfego.
 
 ## Documentação interna
 

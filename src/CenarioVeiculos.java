@@ -10,7 +10,7 @@ import java.util.List;
 public final class CenarioVeiculos {
     private static final int VELOCIDADE_PADRAO = 6;
     /** Aula 6: velocidade suficiente para deixar a interseção antes do verde oposto. */
-    private static final int VELOCIDADE_AULA6 = 28;
+    private static final int VELOCIDADE_AULA6 = 6;
     private static final int POSICAO_INICIAL = 16;
     private static final int INTERVALO_GERACAO = 24;
     private static final int DISTANCIA_MINIMA_NA_ENTRADA = 40;
@@ -30,7 +30,7 @@ public final class CenarioVeiculos {
     public CenarioVeiculos(boolean obedecerSinais) {
         this.obedecerSinais = obedecerSinais;
         velocidade = obedecerSinais ? VELOCIDADE_AULA6 : VELOCIDADE_PADRAO;
-        intervaloGeracao = obedecerSinais ? 4 : INTERVALO_GERACAO;
+        intervaloGeracao = obedecerSinais ? 28 : INTERVALO_GERACAO;
     }
 
     /** Aula 5: movimento intencionalmente sem obediência aos sinais. */
