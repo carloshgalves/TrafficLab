@@ -26,10 +26,14 @@ public final class TesteSemaforo {
         passos++;
         if (passos % 8 == 0) {
             norte.avancar();
-            sul.avancar();
         }
         if (passos % 12 == 0) {
+            sul.avancar();
+        }
+        if (passos % 16 == 0) {
             leste.avancar();
+        }
+        if (passos % 20 == 0) {
             oeste.avancar();
         }
     }
