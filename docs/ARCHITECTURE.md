@@ -13,7 +13,7 @@
 |---|---|---|
 | Main | inicialização | fornecido |
 | PainelTransito | desenho, indicadores e comandos simples | fornecido |
-| MotorSimulacao | relógio lógico, chamada de update, coleção/geração de veículos e controle de execução | fornecido |
+| MotorSimulacao | relógio lógico, atualizações e controles da simulação; geração de veículos ficará na #19 | fornecido |
 | ConfiguracaoTrafficLab | dimensões, linha de parada e parâmetros fixos | fornecido |
 | Direcao | direções norte, sul, leste, oeste | fornecido |
 | TesteSemaforo | demonstra estados independentes antes do controlador | fornecido, aula 3 |
@@ -41,7 +41,7 @@ A simulação deve permitir execução contínua, pausa, avanço manual de um pa
 
 - Aula 1: modelagem em papel; sem programa.
 - Aula 2: diagrama e tabela de transições; sem programa.
-- Aula 3: janela com semáforos lidos de Semaforo e rotina temporária TesteSemaforo.
+- Aula 3: janela com semáforos lidos de Semaforo e rotina temporária TesteSemaforo (ver [CP3](CP3.md)). Sem coordenação global: eventuais verdes conflitantes são intencionais nesta aula.
 - Aula 4: entrada de ControladorTrafego; sem veículos.
 - Aula 5: Veiculo e movimento básico propositalmente sem obedecer aos sinais.
 - Aula 6: veículo obedece ao controlador e retoma.
