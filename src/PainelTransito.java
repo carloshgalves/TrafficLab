@@ -365,7 +365,7 @@ public final class PainelTransito extends JPanel {
             g.drawString("Conflitos são possíveis (Aula 4).", esquerda, 497);
             g.drawString("Veículos: Aula 5.", esquerda, 551);
         } else {
-            g.drawString("Fase: " + controlador.getFase().name(), esquerda, 466);
+            g.drawString("Fase: " + (controlador.getFase() == null ? "PENDENTE" : controlador.getFase().name()), esquerda, 466);
             g.drawString("Eixos conflitantes não ficam verdes", esquerda, 497);
             g.drawString("ao mesmo tempo.", esquerda, 516);
             if (aula >= 5) {
