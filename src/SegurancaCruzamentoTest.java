@@ -13,14 +13,62 @@ public final class SegurancaCruzamentoTest {
     private SegurancaCruzamentoTest() {}
 
     public static void main(String[] args) {
+        testarConfiguracaoDeVelocidade();
         testarCenarioLongo();
         testarReinicioDeterministico();
         testarUsoInvalido();
         System.out.println("OK: " + verificacoes + " verificações de segurança no cruzamento.");
     }
 
+    /** Compara o ritmo de observação da Aula 6 sem mudar as Aulas 4 e 5. */
+    private static void testarConfiguracaoDeVelocidade() {
+        ControladorTrafego aula4 = new ControladorTrafego();
+        ControladorTrafego aula6 = new ControladorTrafego(true);
+        CenarioVeiculos carros5 = new CenarioVeiculos();
+        CenarioVeiculos carros6 = new CenarioVeiculos(true);
+        aula6.atualizar();
+        carros6.atualizar(aula6);
+        carros5.atualizar();
+        verificar(carros6.getVeiculos().size() == 2, "Aula 6 gera dois carros no primeiro passo");
+        verificar(carros6.getVeiculos().get(0).getVelocidade() == 10,
+                "velocidade da Aula 6 reduzida a 10 por passo");
+        verificar(carros5.getVeiculos().get(0).getVelocidade() == 6,
+                "velocidade da Aula 5 não mudou");
+        for (int i = 2; i <= 12; i++) {
+            aula6.atualizar();
+            carros6.atualizar(aula6);
+        }
+        verificar(carros6.getVeiculos().size() == 2, "Aula 6 ainda não gera LO no passo 12");
+        aula6.atualizar();
+        carros6.atualizar(aula6);
+        verificar(carros6.getVeiculos().size() == 4, "Aula 6 gera LO no passo 13");
+        verificar(aula6.getFase() == FaseCruzamento.NORTE_SUL_VERDE,
+                "Aula 6 mantém verde NS por 24 passos");
+        for (int i = 14; i <= 24; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.NORTE_SUL_AMARELO,
+                "Aula 6 muda para amarelo no passo 24");
+        for (int i = 25; i <= 36; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.TODOS_VERMELHOS_1,
+                "Aula 6 libera intervalo vermelho no passo 36");
+        for (int i = 37; i <= 42; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.LESTE_OESTE_VERDE,
+                "Aula 6 abre LO no passo 42");
+        for (int i = 43; i <= 66; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.LESTE_OESTE_AMARELO,
+                "Aula 6 muda LO para amarelo no passo 66");
+        for (int i = 67; i <= 78; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.TODOS_VERMELHOS_2,
+                "Aula 6 entra no último intervalo vermelho no passo 78");
+        for (int i = 79; i <= 84; i++) aula6.atualizar();
+        verificar(aula6.getFase() == FaseCruzamento.NORTE_SUL_VERDE,
+                "Aula 6 completa ciclo em 84 passos");
+        for (int i = 1; i <= 8; i++) aula4.atualizar();
+        verificar(aula4.getFase() == FaseCruzamento.NORTE_SUL_AMARELO,
+                "Aula 4 continua com 8 passos por verde");
+    }
+
     private static void testarCenarioLongo() {
-        ControladorTrafego controlador = new ControladorTrafego();
+        ControladorTrafego controlador = new ControladorTrafego(true);
         CenarioVeiculos cenario = new CenarioVeiculos(true);
         Map<Veiculo, Integer> posicoes = new IdentityHashMap<>();
         int passagensNS = 0;
@@ -28,7 +76,7 @@ public final class SegurancaCruzamentoTest {
         int esperas = 0;
         int maiorQuantidade = 0;
         boolean houveTravessiaDuranteVermelhoDepoisDeEntrar = false;
-        for (int passo = 1; passo <= 14000; passo++) { // 500 ciclos completos
+        for (int passo = 1; passo <= 42000; passo++) { // 500 ciclos completos
             posicoes.clear();
             for (Veiculo v : cenario.getVeiculos()) posicoes.put(v, v.getPosicao());
             controlador.atualizar();
@@ -82,7 +130,7 @@ public final class SegurancaCruzamentoTest {
     }
 
     private static void testarReinicioDeterministico() {
-        ControladorTrafego controlador = new ControladorTrafego();
+        ControladorTrafego controlador = new ControladorTrafego(true);
         CenarioVeiculos cenario = new CenarioVeiculos(true);
         List<String> estados1 = capturarSequencia(controlador, cenario, 220);
         controlador.reiniciar();
