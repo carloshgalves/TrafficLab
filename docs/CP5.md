@@ -1,6 +1,6 @@
 # Checkpoint 5 — Veículos e movimento básico
 
-**Situação:** solução de referência para a Aula 5, ainda em revisão. **Acesso:** repositório privado do professor. A versão do aluno será exportada separadamente, com os métodos a desenvolver substituídos por esqueletos.
+**Situação:** solução de referência da Aula 5, já integrada; demonstração preservada no modo `--aula5`. **Acesso:** repositório privado do professor. A versão do aluno será exportada separadamente, com os métodos a desenvolver substituídos por esqueletos.
 
 ## Objetivo pedagógico
 
@@ -24,14 +24,14 @@ Para tornar o comportamento reproduzível, o cenário gera dois veículos de sen
 
 ## Modos do programa
 
-Na base privada, `sh executar.sh` abre a Aula 5 por padrão; `sh testar.sh` executa a regressão.
+Na base privada, `sh executar.sh` agora abre a Aula 6 por padrão; `sh testar.sh` compila e executa toda a regressão. A Aula 5 continua acessível com `java -cp out Main --aula5`.
 
 Para rever etapas anteriores depois de compilar com `sh testar.sh`:
 
 ```sh
 java -cp out Main --aula3
 java -cp out Main --aula4
-java -cp out Main
+java -cp out Main --aula5
 ```
 
 Aula 3 demonstra quatro semáforos independentes; Aula 4 demonstra sinais coordenados sem veículos; Aula 5 acrescenta veículos que ignoram os sinais. Em todos os modos, Iniciar, Pausar, Passo e Reiniciar continuam disponíveis.

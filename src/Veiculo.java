@@ -2,7 +2,7 @@
  * Representa um veículo que chega ao cruzamento por uma direção.
  * Aula 5: cada objeto tem sua própria posição e velocidade.
  *
- * Ainda NÃO consulta o semáforo: isso será implementado na Aula 6.
+ * Na Aula 6, decide se pode entrar no cruzamento antes de chamar mover().
  */
 public class Veiculo {
     private Direcao direcao;
@@ -39,6 +39,23 @@ public class Veiculo {
     public void mover() {
         if (emMovimento) {
             posicao += velocidade;
+        }
+    }
+
+    /**
+     * Aula 6: só bloqueia a entrada quando o próximo movimento cruzaria a linha.
+     * Depois que o carro entrou, ele termina a travessia mesmo com sinal fechado.
+     */
+    public void observarSemaforo(ControladorTrafego controlador) {
+        if (controlador == null) {
+            throw new IllegalArgumentException("Controlador obrigatório.");
+        }
+        int distanciaAteLinha = ConfiguracaoTrafficLab.LIMITE_PARADA - posicao;
+        if (!controlador.fluxoLiberado(direcao)
+                && distanciaAteLinha >= 0 && velocidade > distanciaAteLinha) {
+            parar();
+        } else {
+            retomar();
         }
     }
 

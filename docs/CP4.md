@@ -54,7 +54,7 @@ sh testar.sh
 java -cp out Main --aula4
 ```
 
-A aplicação abre na **Aula 5** por padrão. Para homologar a Aula 4, depois de compilar com `sh testar.sh`, execute `java -cp out Main --aula4`. Para rever a demonstração sem coordenação da Aula 3:
+A aplicação abre na **Aula 6** por padrão. Para homologar a Aula 4, depois de compilar com `sh testar.sh`, execute `java -cp out Main --aula4`. Para rever a demonstração sem coordenação da Aula 3:
 
 ```sh
 java -cp out Main --aula3

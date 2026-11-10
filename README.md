@@ -35,7 +35,7 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 
 ## Estado atual
 
-**Fase: implementação técnica da referência privada.** A infraestrutura Swing, o motor, os semáforos do CP3 e o controlador do CP4 foram integrados. O CP5 acrescenta veículos como objetos independentes, com geração e desenho fornecidos. **A obediência aos sinais, os checkpoints de recuperação, o projeto público do aluno e o exportador continuam pendentes.** Nesta aula, carros ainda atravessam o vermelho intencionalmente.
+**Fase: implementação técnica da referência privada.** A infraestrutura, o CP3 (semáforos), o CP4 (controlador) e o CP5 (veículos) foram integrados. O CP6 acrescenta parada antes da linha, retomada no verde e saída da interseção, preservando as demonstrações anteriores. **Ainda faltam a homologação do CP6, os checkpoints de recuperação, o projeto público do aluno e o exportador.** A aplicação é um modelo educacional simplificado, não um simulador de engenharia de tráfego.
 
 ## Documentação interna
 
@@ -48,5 +48,6 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 - [Checkpoint 3 — Semáforo e demonstração](docs/CP3.md)
 - [Checkpoint 4 — Controlador e fases coordenadas](docs/CP4.md)
 - [Checkpoint 5 — Veículos em movimento](docs/CP5.md)
+- [Checkpoint 6 — Obediência aos semáforos](docs/CP6.md)
 
 **Regra de publicação:** nenhum código-resposta ou checkpoint resolvido é publicado diretamente a partir deste histórico. A distribuição pública será gerada a partir de uma lista positiva de arquivos, verificada antes do envio e inicializada em repositório Git limpo.

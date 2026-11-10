@@ -10,7 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
- * Infraestrutura gráfica para demonstrar as Aulas 3, 4 e 5.
+ * Infraestrutura gráfica para demonstrar as Aulas 3 a 6.
  * Os alunos nao precisam implementar Swing ou o relogio.
  */
 @SuppressWarnings("serial")
@@ -34,7 +34,7 @@ public final class PainelTransito extends JPanel {
     private final JButton reiniciar = new JButton("Reiniciar");
 
     public PainelTransito() {
-        this(5);
+        this(6);
     }
 
     /** Preserva o contrato usado nos testes da Aula 3. */
@@ -42,15 +42,15 @@ public final class PainelTransito extends JPanel {
         this(modoAula3 ? 3 : 4);
     }
 
-    /** Escolhe a demonstração: 3 (independente), 4 (coordenada), 5 (com veículos). */
+    /** Escolhe a demonstração: 3 semáforos, 4 controlador, 5 carros livres, 6 obediência. */
     public PainelTransito(int aula) {
-        if (aula < 3 || aula > 5) {
+        if (aula < 3 || aula > 6) {
             throw new IllegalArgumentException("Aula inválida.");
         }
         this.aula = aula;
         demonstracao = aula == 3 ? new TesteSemaforo() : null;
         controlador = aula == 3 ? null : new ControladorTrafego();
-        cenarioVeiculos = aula == 5 ? new CenarioVeiculos() : null;
+        cenarioVeiculos = aula >= 5 ? new CenarioVeiculos(aula == 6) : null;
         setBackground(new Color(246, 247, 248));
         setPreferredSize(new Dimension(
                 ConfiguracaoTrafficLab.LARGURA_JANELA,
@@ -81,6 +81,8 @@ public final class PainelTransito extends JPanel {
             controlador.atualizar();
             if (aula == 5) {
                 cenarioVeiculos.atualizar();
+            } else if (aula == 6) {
+                cenarioVeiculos.atualizar(controlador);
             }
         }
     }
@@ -90,7 +92,7 @@ public final class PainelTransito extends JPanel {
             demonstracao.reiniciar();
         } else {
             controlador.reiniciar();
-            if (aula == 5) {
+            if (aula >= 5) {
                 cenarioVeiculos.reiniciar();
             }
         }
@@ -116,7 +118,7 @@ public final class PainelTransito extends JPanel {
         try {
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             desenharCruzamento(g);
-            if (aula == 5) {
+            if (aula >= 5) {
                 desenharVeiculos(g);
             }
             desenharPainelDeOrientacao(g);
@@ -290,8 +292,10 @@ public final class PainelTransito extends JPanel {
             g.drawString("Aula 3: Semáforo e objetos", esquerda, 112);
         } else if (aula == 4) {
             g.drawString("Aula 4: Controlador de tráfego", esquerda, 112);
-        } else {
+        } else if (aula == 5) {
             g.drawString("Aula 5: Veículos e objetos", esquerda, 112);
+        } else {
+            g.drawString("Aula 6: Obedecer aos sinais", esquerda, 112);
         }
 
         String estado;
@@ -321,9 +325,13 @@ public final class PainelTransito extends JPanel {
             g.drawString("Fase: " + controlador.getFase().name(), esquerda, 466);
             g.drawString("Eixos conflitantes não ficam verdes", esquerda, 497);
             g.drawString("ao mesmo tempo.", esquerda, 516);
-            if (aula == 5) {
+            if (aula >= 5) {
                 g.drawString("Veículos ativos: " + cenarioVeiculos.getVeiculos().size(), esquerda, 551);
-                g.drawString("Carros ignoram sinais (Aula 6).", esquerda, 574);
+                if (aula == 5) {
+                    g.drawString("Carros ignoram sinais (Aula 6).", esquerda, 574);
+                } else {
+                    g.drawString("Carros param e retomam no sinal.", esquerda, 574);
+                }
             } else {
                 g.drawString("Veículos: Aula 5.", esquerda, 551);
             }
