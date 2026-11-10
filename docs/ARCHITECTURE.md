@@ -54,3 +54,7 @@ A simulação deve permitir execução contínua, pausa, avanço manual de um pa
 - Teste de invariantes, linha de parada, retomada, independência de instâncias e execução por dois ciclos.
 - Smoke tests de janela e modos de execução quando houver ambiente gráfico.
 - Cada CP deve compilar e executar sem depender de classes futuras.
+
+## Relógio e controles do simulador
+
+O tempo lógico, os quatro controles da janela, as regras de tratamento de erro e o limite das responsabilidades do motor estão especificados em [Motor de Simulação](MOTOR.md). O motor não conhece as classes do domínio nem implementa respostas. A coleção e geração de veículos serão integradas separadamente na issue #19, após o modelo Veiculo existir.
