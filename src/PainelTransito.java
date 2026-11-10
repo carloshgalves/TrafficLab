@@ -49,7 +49,7 @@ public final class PainelTransito extends JPanel {
         }
         this.aula = aula;
         demonstracao = aula == 3 ? new TesteSemaforo() : null;
-        controlador = aula == 3 ? null : new ControladorTrafego();
+        controlador = aula == 3 ? null : new ControladorTrafego(aula == 6);
         cenarioVeiculos = aula >= 5 ? new CenarioVeiculos(aula == 6) : null;
         setBackground(new Color(246, 247, 248));
         setPreferredSize(new Dimension(
