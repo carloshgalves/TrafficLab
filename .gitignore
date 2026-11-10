@@ -1,0 +1,27 @@
+# Java/IDE/build
+*.class
+*.jar
+*.log
+out/
+build/
+target/
+.gradle/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/*.log
+
+# Ambientes e segredos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Exportação local — gerada e auditada antes de publicação
+dist/
+exports/
+tmp/
