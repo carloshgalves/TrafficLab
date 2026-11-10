@@ -53,7 +53,7 @@ class ExportacaoAlunoTest(unittest.TestCase):
     def test_bloqueia_resposta_inserida_ao_lado_de_todo(self):
         caminho = self.projeto / "templates" / "aluno" / "src" / "Semaforo.java"
         texto = caminho.read_text(encoding="utf-8")
-        caminho.write_text(texto.replace("return null;", "return estado;"), encoding="utf-8")
+        caminho.write_text(texto.replace("// null deixa", "// return estado;\n        // null deixa"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Possível resposta"):
             exportar(self.projeto, self.base / "saida")
 
