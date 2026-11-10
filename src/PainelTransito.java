@@ -10,7 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 /**
- * Interface pronta: desenha os estados dos quatro objetos Semaforo.
+ * Interface pronta: mostra o controlador (Aula 4) ou a demonstracao da Aula 3.
  * Os alunos nao precisam implementar Swing ou o relogio.
  */
 @SuppressWarnings("serial")
@@ -23,7 +23,9 @@ public final class PainelTransito extends JPanel {
     private static final Color SINAL_AMARELO = new Color(237, 188, 52);
     private static final Color SINAL_VERMELHO = new Color(213, 66, 65);
 
-    private final TesteSemaforo demonstracao = new TesteSemaforo();
+    private final boolean modoAula3;
+    private final TesteSemaforo demonstracao;
+    private final ControladorTrafego controlador;
     private final MotorSimulacao motor;
     private final JButton iniciar = new JButton("Iniciar");
     private final JButton pausar = new JButton("Pausar");
@@ -31,6 +33,14 @@ public final class PainelTransito extends JPanel {
     private final JButton reiniciar = new JButton("Reiniciar");
 
     public PainelTransito() {
+        this(false);
+    }
+
+    /** O modo alternativo existe apenas para revisar a aula anterior. */
+    public PainelTransito(boolean modoAula3) {
+        this.modoAula3 = modoAula3;
+        demonstracao = modoAula3 ? new TesteSemaforo() : null;
+        controlador = modoAula3 ? null : new ControladorTrafego();
         setBackground(new Color(246, 247, 248));
         setPreferredSize(new Dimension(
                 ConfiguracaoTrafficLab.LARGURA_JANELA,
@@ -54,13 +64,20 @@ public final class PainelTransito extends JPanel {
         atualizarBotoes();
     }
 
-    /** Demonstração temporária da Aula 3: cada semáforo tem estado próprio. */
     private void atualizarCenario() {
-        demonstracao.atualizar();
+        if (modoAula3) {
+            demonstracao.atualizar();
+        } else {
+            controlador.atualizar();
+        }
     }
 
     private void reiniciarCenario() {
-        demonstracao.reiniciar();
+        if (modoAula3) {
+            demonstracao.reiniciar();
+        } else {
+            controlador.reiniciar();
+        }
     }
 
     private void atualizarTela() {
@@ -123,17 +140,33 @@ public final class PainelTransito extends JPanel {
         g.drawLine(centroX + metade + 17, centroY - metade + 4,
                 centroX + metade + 17, centroY + metade - 4);
 
-        // Os quatro indicadores permanecem nas posições já homologadas na PR #18.
-        desenharSemaforo(g, demonstracao.getNorte(), centroX - metade - 27, centroY - metade - 27, "N");
-        desenharSemaforo(g, demonstracao.getLeste(), centroX + metade + 27, centroY - metade - 27, "L");
-        desenharSemaforo(g, demonstracao.getOeste(), centroX - metade - 27, centroY + metade + 27, "O");
-        desenharSemaforo(g, demonstracao.getSul(), centroX + metade + 27, centroY + metade + 27, "S");
+        // As posições já homologadas são preservadas nas duas demonstrações.
+        desenharSemaforo(g, estadoDe(Direcao.NORTE), centroX - metade - 27, centroY - metade - 27, "N");
+        desenharSemaforo(g, estadoDe(Direcao.LESTE), centroX + metade + 27, centroY - metade - 27, "L");
+        desenharSemaforo(g, estadoDe(Direcao.OESTE), centroX - metade - 27, centroY + metade + 27, "O");
+        desenharSemaforo(g, estadoDe(Direcao.SUL), centroX + metade + 27, centroY + metade + 27, "S");
     }
 
-    private void desenharSemaforo(Graphics2D g, Semaforo semaforo, int x, int y, String nome) {
+    private EstadoSemaforo estadoDe(Direcao direcao) {
+        if (!modoAula3) {
+            return controlador.getEstado(direcao);
+        }
+        if (direcao == Direcao.NORTE) {
+            return demonstracao.getNorte().getEstado();
+        }
+        if (direcao == Direcao.SUL) {
+            return demonstracao.getSul().getEstado();
+        }
+        if (direcao == Direcao.LESTE) {
+            return demonstracao.getLeste().getEstado();
+        }
+        return demonstracao.getOeste().getEstado();
+    }
+
+    private void desenharSemaforo(Graphics2D g, EstadoSemaforo estado, int x, int y, String nome) {
         g.setColor(new Color(33, 40, 46));
         g.fillOval(x - 10, y - 10, 20, 20);
-        g.setColor(corDoEstado(semaforo.getEstado()));
+        g.setColor(corDoEstado(estado));
         g.fillOval(x - 6, y - 6, 12, 12);
         g.setColor(new Color(33, 40, 46));
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12));
@@ -153,8 +186,8 @@ public final class PainelTransito extends JPanel {
         return SINAL_DESLIGADO; // Estado ainda não implementado no exercício.
     }
 
-    private String nomeDoEstado(Semaforo semaforo) {
-        EstadoSemaforo estado = semaforo.getEstado();
+    private String nomeDoEstado(Direcao direcao) {
+        EstadoSemaforo estado = estadoDe(direcao);
         return estado == null ? "PENDENTE" : estado.name();
     }
 
@@ -165,7 +198,7 @@ public final class PainelTransito extends JPanel {
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 23));
         g.drawString("TrafficLab", esquerda, 75);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-        g.drawString("Aula 3: Semáforo e objetos", esquerda, 112);
+        g.drawString(modoAula3 ? "Aula 3: Semáforo e objetos" : "Aula 4: Controlador de tráfego", esquerda, 112);
 
         String estado;
         if (motor.getUltimaFalha() != null) {
@@ -181,13 +214,19 @@ public final class PainelTransito extends JPanel {
         g.drawString("Passos: " + motor.getPassosExecutados(), esquerda, 190);
         g.drawString(String.format(java.util.Locale.ROOT, "Tempo lógico: %.2f s",
                 motor.getTempoSimuladoMillis() / 1000.0), esquerda, 219);
-        g.drawString("Norte: " + nomeDoEstado(demonstracao.getNorte()), esquerda, 255);
-        g.drawString("Sul: " + nomeDoEstado(demonstracao.getSul()), esquerda, 279);
-        g.drawString("Leste: " + nomeDoEstado(demonstracao.getLeste()), esquerda, 303);
-        g.drawString("Oeste: " + nomeDoEstado(demonstracao.getOeste()), esquerda, 327);
+        g.drawString("Norte: " + nomeDoEstado(Direcao.NORTE), esquerda, 255);
+        g.drawString("Sul: " + nomeDoEstado(Direcao.SUL), esquerda, 279);
+        g.drawString("Leste: " + nomeDoEstado(Direcao.LESTE), esquerda, 303);
+        g.drawString("Oeste: " + nomeDoEstado(Direcao.OESTE), esquerda, 327);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        g.drawString("Semáforos sem coordenação.", esquerda, 477);
-        g.drawString("Conflitos são possíveis (Aula 4).", esquerda, 497);
-        g.drawString("Veículos: Aula 5.", esquerda, 529);
+        if (modoAula3) {
+            g.drawString("Semáforos sem coordenação.", esquerda, 477);
+            g.drawString("Conflitos são possíveis (Aula 4).", esquerda, 497);
+        } else {
+            g.drawString("Fase: " + controlador.getFase().name(), esquerda, 466);
+            g.drawString("Eixos conflitantes não ficam verdes", esquerda, 497);
+            g.drawString("ao mesmo tempo.", esquerda, 516);
+        }
+        g.drawString("Veículos: Aula 5.", esquerda, 551);
     }
 }
