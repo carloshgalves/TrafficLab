@@ -1,11 +1,17 @@
 import java.awt.image.BufferedImage;
+import javax.swing.SwingUtilities;
 
 /** Teste da infraestrutura gráfica sem abrir uma janela (headless). */
 public final class SmokeTest {
     private SmokeTest() {
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        SwingUtilities.invokeAndWait(SmokeTest::verificar);
+        System.out.println("OK: infraestrutura gráfica renderiza sem janela e enumeração possui quatro direções.");
+    }
+
+    private static void verificar() {
         PainelTransito painel = new PainelTransito();
         painel.setSize(painel.getPreferredSize());
         BufferedImage imagem = new BufferedImage(
@@ -27,6 +33,5 @@ public final class SmokeTest {
         if (Direcao.values().length != 4) {
             throw new AssertionError("São esperados quatro sentidos de deslocamento.");
         }
-        System.out.println("OK: infraestrutura gráfica renderiza sem janela e enumeração possui quatro direções.");
     }
 }
