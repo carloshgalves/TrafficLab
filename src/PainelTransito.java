@@ -165,7 +165,7 @@ public final class PainelTransito extends JPanel {
         g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 23));
         g.drawString("TrafficLab", esquerda, 75);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
-        g.drawString("Aula 3: Semaforo e objetos", esquerda, 112);
+        g.drawString("Aula 3: Semáforo e objetos", esquerda, 112);
 
         String estado;
         if (motor.getUltimaFalha() != null) {
@@ -179,15 +179,15 @@ public final class PainelTransito extends JPanel {
         }
         g.drawString("Estado: " + estado, esquerda, 161);
         g.drawString("Passos: " + motor.getPassosExecutados(), esquerda, 190);
-        g.drawString(String.format(java.util.Locale.ROOT, "Tempo logico: %.2f s",
+        g.drawString(String.format(java.util.Locale.ROOT, "Tempo lógico: %.2f s",
                 motor.getTempoSimuladoMillis() / 1000.0), esquerda, 219);
         g.drawString("Norte: " + nomeDoEstado(demonstracao.getNorte()), esquerda, 255);
         g.drawString("Sul: " + nomeDoEstado(demonstracao.getSul()), esquerda, 279);
         g.drawString("Leste: " + nomeDoEstado(demonstracao.getLeste()), esquerda, 303);
         g.drawString("Oeste: " + nomeDoEstado(demonstracao.getOeste()), esquerda, 327);
         g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-        g.drawString("Semaforos independentes:", esquerda, 477);
-        g.drawString("coordenacao sera na Aula 4.", esquerda, 497);
-        g.drawString("Veiculos: Aula 5.", esquerda, 529);
+        g.drawString("Semáforos sem coordenação.", esquerda, 477);
+        g.drawString("Conflitos são possíveis (Aula 4).", esquerda, 497);
+        g.drawString("Veículos: Aula 5.", esquerda, 529);
     }
 }
