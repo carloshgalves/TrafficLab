@@ -25,3 +25,7 @@ target/
 dist/
 exports/
 tmp/
+
+# Scripts locais de exportação
+__pycache__/
+*.pyc

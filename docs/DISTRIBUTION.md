@@ -38,3 +38,7 @@ CP1/CP2 são artefatos conceituais, não código. CP3–CP6 resolvidos são **ex
 - Acesso a repositório privado/soluções por colaboradores apenas quando necessário; compartilhamento docente por mecanismo autorizado.
 
 **A exclusão posterior de arquivos públicos não recupera confidencialidade.** O segredo deve ser preservado antes do primeiro push.
+
+## Implementação do exportador (pré-publicação)
+
+A pasta `templates/aluno` contém os arquivos de exercício curados, e `scripts/exportar_aluno.py` copia seis classes de infraestrutura explicitamente permitidas, sem incorporar respostas do diretório privado `src` nos arquivos pedagógicos. O pacote é compilado e validado em um diretório temporário antes de ser entregue em pasta nova, com hashes SHA-256 dos arquivos permitidos. Testes adversariais ficam em `scripts/test_exportar_aluno.py`. **Até a aprovação do usuário e do professor, não criar nem publicar o repositório público**; consultar [STARTER_ALUNO.md](STARTER_ALUNO.md).
