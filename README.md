@@ -51,3 +51,7 @@ Os CP3–CP6 terão versões de recuperação **reservadas ao professor**. O des
 - [Checkpoint 6 — Obediência aos semáforos](docs/CP6.md)
 
 **Regra de publicação:** nenhum código-resposta ou checkpoint resolvido é publicado diretamente a partir deste histórico. A distribuição pública será gerada a partir de uma lista positiva de arquivos, verificada antes do envio e inicializada em repositório Git limpo.
+
+## Projeto inicial do aluno (pré-publicação)
+
+O [esqueleto pedagógico](docs/STARTER_ALUNO.md) e o gerador por lista positiva estão em desenvolvimento nesta base privada. Os arquivos da pasta `templates/aluno` **não são o gabarito**; a solução de referência permanece em `src`. A distribuição do aluno só deve ser feita após a compilação, revisão humana e aprovação do professor. A documentação explica como mostrar o simulador completo no vídeo de avaliação e o starter incompleto em separado.
