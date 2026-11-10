@@ -52,10 +52,13 @@ public final class SemaforoInterfaceTest {
         BufferedImage aposDozePassos = renderizar(painel);
         verificar(cor(aposDozePassos, sulX, sulY) == amarelo, "sul amarelo depois de doze passos");
         verificar(cor(aposDozePassos, lesteX, lesteY) == vermelho, "leste aguarda o passo 16");
-        for (int i = 0; i < 8; i++) passo.doClick(0);
+        for (int i = 0; i < 4; i++) passo.doClick(0);
+        BufferedImage aposDezesseisPassos = renderizar(painel);
+        verificar(cor(aposDezesseisPassos, lesteX, lesteY) == verde, "leste verde no passo 16");
+        verificar(cor(aposDezesseisPassos, oesteX, oesteY) == vermelho, "oeste ainda vermelho no passo 16");
+        for (int i = 0; i < 4; i++) passo.doClick(0);
         BufferedImage aposVintePassos = renderizar(painel);
-        verificar(cor(aposVintePassos, lesteX, lesteY) == verde, "leste verde depois do passo 16");
-        verificar(cor(aposVintePassos, oesteX, oesteY) == verde, "oeste verde depois do passo 20");
+        verificar(cor(aposVintePassos, oesteX, oesteY) == verde, "oeste verde no passo 20");
         reiniciar.doClick(0);
         BufferedImage reiniciado = renderizar(painel);
         verificar(cor(reiniciado, norteX, norteY) == verde, "reiniciar restaura norte verde");
