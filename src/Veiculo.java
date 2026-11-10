@@ -5,9 +5,9 @@
  * Ainda NÃO consulta o semáforo: isso será implementado na Aula 6.
  */
 public class Veiculo {
-    private final Direcao direcao;
+    private Direcao direcao;
     private int posicao;
-    private final int velocidade;
+    private int velocidade;
     private boolean emMovimento;
 
     public Veiculo(Direcao direcao, int posicaoInicial, int velocidade) {
