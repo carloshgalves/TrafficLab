@@ -15,7 +15,7 @@ public final class Main {
         SwingUtilities.invokeLater(() -> {
             JFrame janela = new JFrame("TrafficLab — cruzamento");
             janela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            janela.setContentPane(new PainelTransito());
+            janela.setContentPane(new PainelTransito(args.length > 0 && "--aula3".equals(args[0])));
             janela.pack();
             // A interface desta sequência tem dimensões fixas para o laboratório.
             janela.setResizable(false);
