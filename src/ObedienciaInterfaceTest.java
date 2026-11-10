@@ -25,29 +25,29 @@ public final class ObedienciaInterfaceTest {
         int centroY = ConfiguracaoTrafficLab.MAPA_Y + ConfiguracaoTrafficLab.MAPA_TAMANHO / 2;
         int yLeste = centroY - ConfiguracaoTrafficLab.LARGURA_VIA / 4;
         int xLesteParado = ConfiguracaoTrafficLab.MAPA_X + ConfiguracaoTrafficLab.MAPA_TAMANHO
-                - ConfiguracaoTrafficLab.LIMITE_PARADA;
-        int xLesteMovido = xLesteParado - 28;
+                - (ConfiguracaoTrafficLab.LIMITE_PARADA - 8);
+        int xLesteMovido = xLesteParado - 10;
         int xNorte = centroX - ConfiguracaoTrafficLab.LARGURA_VIA / 4;
-        int yNorteParado = ConfiguracaoTrafficLab.MAPA_Y + ConfiguracaoTrafficLab.LIMITE_PARADA;
+        int yNorteParado = ConfiguracaoTrafficLab.MAPA_Y + ConfiguracaoTrafficLab.LIMITE_PARADA - 8;
 
         verificar(pixel(imagem(painel), xLesteParado + 10, yLeste) != 0x9168C9,
                 "antes de iniciar não há carro roxo na linha");
-        avancar(passo, 12);
+        avancar(passo, 36);
         verificar(pixel(imagem(painel), xLesteParado + 10, yLeste) == 0x9168C9,
                 "leste espera na linha enquanto vermelho");
-        avancar(passo, 1);
+        avancar(passo, 5);
         verificar(pixel(imagem(painel), xLesteParado + 10, yLeste) == 0x9168C9,
-                "continua parado no segundo passo de todos vermelhos");
-        avancar(passo, 1); // passo 14 LO verde
+                "continua parado no último passo de todos vermelhos");
+        avancar(passo, 1); // passo 42 LO verde
         verificar(pixel(imagem(painel), xLesteMovido + 10, yLeste) == 0x9168C9,
                 "leste retoma no verde");
-        avancar(passo, 1); // passo 15
+        avancar(passo, 1); // passo 43
         verificar(pixel(imagem(painel), xNorte, yNorteParado + 10) == 0x3E97D2,
                 "norte espera na linha durante o vermelho");
-        avancar(passo, 12); // passo 27
+        avancar(passo, 40); // passo 83
         verificar(pixel(imagem(painel), xNorte, yNorteParado + 10) == 0x3E97D2,
                 "norte continua parado até fim de todos vermelhos");
-        avancar(passo, 1); // passo 28 NS verde
+        avancar(passo, 1); // passo 84 NS verde
         verificar(pixel(imagem(painel), xNorte, yNorteParado + 10) != 0x3E97D2,
                 "norte deixou a posição de espera no verde");
         reiniciar.doClick(0);
